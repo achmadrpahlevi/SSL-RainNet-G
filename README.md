@@ -97,7 +97,9 @@ The preprocessing in this repository starts from the downloaded data, placed in 
   - `Himawari_2025_MM.npz`, the six bands resampled as in the table above;
   - `GPM_2025_MM.npz`, the half-hourly IMERG fields (the crop notebook sums each pair of half-hours, and
     the code halves the sum to get the hourly mean);
-- `DEM_NZ_2km.npz`, the SRTM model averaged to the same grid.
+- `DEM_NZ_2km.npz`, the SRTM model averaged to the same grid. It is needed only to rebuild the Auckland
+  crop with `define_grid.py`. The crop itself, `data/processed/dem_auckland.npz`, is included and is the
+  file the code reads.
 
 The steps that download the satellite and DEM data and resample them to the New Zealand grid are not part
 of this repository.
@@ -131,7 +133,7 @@ The notebooks expect this layout on Google Drive, under `MyDrive/SSL-RainNet-G/`
 
 ```
 Code/          the contents of scripts/ and notebooks/
-Dataset/       Himawari_2025_MM_auckland.npz, GPM_2025_MM_auckland.npz, DEM_NZ_2km.npz
+Dataset/       Himawari_2025_MM_auckland.npz, GPM_2025_MM_auckland.npz
 processed/     the files in data/processed/ plus gauges_long.parquet
 checkpoints/   norm_stats.json and far_field_lut_fold{k}.json (step 5)
 Result/        written by the notebooks
@@ -148,10 +150,10 @@ The grid has 100 × 112 cells (H × W).
 | | `mask` | (T,) uint8 | 1 where the frame exists, 0 where it is missing |
 | | `time`, `time_str` | (T,) datetime64, str `YYYYMMDD_HHMM` | Frame times, every 10 min (`cadence_minutes` = 10) |
 | | `channels` | (6,) str | Band names, in the order above |
-| `GPM_2025_MM_auckland.npz` | `X` | (T, 100, 112, 2) float16 | Channel 0: the sum of the two half-hourly IMERG rates of the hour (mm h⁻¹); the code multiplies it by 0.5. Channel 1: the IMERG precipitation quality index (the lower of the two half-hours). |
+| `GPM_2025_MM_auckland.npz` | `X` | (T, 100, 112, 2) float16 | Channel 0: the two half-hourly IMERG rates of the hour (each in mm h⁻¹) added together, so twice the hourly mean; the code multiplies it by 0.5. Channel 1: the IMERG precipitation quality index (the lower of the two half-hours). |
 | | `mask` | (T,) uint8 | 1 where both half-hours exist |
 | | `time`, `time_str` | (T,) | Start of each hour (`cadence_minutes` = 60) |
-| `DEM_NZ_2km.npz` | `elevation`, `slope`, `aspect` | (701, 701) float32 | Elevation in m, slope, and aspect in radians (−π to π), on the New Zealand 0.02° grid; `lat` and `lon` give the cell centres |
+| `dem_auckland.npz` (in `processed/`, included) | `elevation`, `slope`, `aspect` | (100, 112) float32 | Elevation in m, slope as rise over run (m/m), and aspect in radians (−π to π), on the Auckland grid; `lat` and `lon` give the cell centres. `define_grid.py` cuts it from `DEM_NZ_2km.npz` (701 × 701, the New Zealand 0.02° grid). |
 | `gauges_long.parquet` | | one row per station and hour | Written by `prep_gauges.py` from the gauge export |
 
 ## Spatial folds and temporal split

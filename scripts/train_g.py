@@ -12,11 +12,9 @@ Drive layout expected (DRIVE_ROOT field in GColabConfig):
                     hourly_scale.py / far_field.py / eval_*.py + ssl_rainnet_lib.py (backbone)
     Dataset/     <- Himawari_2025_NN_auckland.npz
                     GPM_2025_NN_auckland.npz   (NN = 01..12)
-                    DEM_NZ_2km.npz
     processed/   <- grid_coords.npz, dem_auckland.npz,
                     gauge_cell_map.csv, gauges_long.parquet,
-                    station_folds.json, split_config.json,
-                    sample_index.parquet, sample_weights.npy
+                    station_folds.json, split_config.json
     checkpoints/ <- norm_stats.json (compute_norm_stats_authoritative),
                     far_field_lut_fold{k}.json (scripts/build_far_field_lut.py)
     Result/      <- model/ (the five trained folds and their evaluations)

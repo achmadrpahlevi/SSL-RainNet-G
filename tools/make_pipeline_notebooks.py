@@ -95,7 +95,6 @@ for p in sorted(src.iterdir()):
 
 CHECK_LAYOUT = r"""# --- What is still missing on Drive ---
 inputs = ([ROOT / 'Dataset' / f'{kind}_2025_{m:02d}_auckland.npz' for kind in ('Himawari', 'GPM') for m in range(1, 13)]
-          + [ROOT / 'Dataset' / 'DEM_NZ_2km.npz']
           + [ROOT / 'processed' / n for n in ('gauges_long.parquet', 'gauge_cell_map.csv', 'grid_coords.npz',
                                                'dem_auckland.npz', 'station_folds.json')])
 summaries = [ROOT / 'checkpoints' / 'norm_stats.json'] + [ROOT / 'checkpoints' / f'far_field_lut_fold{k}.json'

@@ -62,7 +62,7 @@ class PipelineNotebookTests(unittest.TestCase):
 
     def test_layout_check_names_the_files_the_code_reads(self):
         code = "\n".join(_code(mpn.build_00()))
-        for text in ("_auckland.npz", "DEM_NZ_2km.npz", "gauges_long.parquet", "norm_stats.json",
+        for text in ("_auckland.npz", "dem_auckland.npz", "gauges_long.parquet", "norm_stats.json",
                      "far_field_lut_fold"):
             self.assertIn(text, code)
 
