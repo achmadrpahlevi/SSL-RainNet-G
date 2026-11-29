@@ -170,14 +170,17 @@ held-out gauges are scored and the other four folds' gauges are model inputs.
 | Subset | Dates (2025) | Valid hours |
 |---|---|---|
 | Training | All days of Feb, Mar, May, Jun, Aug, Sep, Nov and Dec | 5,805 of 5,808 |
-| Validation, SSL-RainNet-G | 1–10 Jan and 1–10 Jul | 480 |
-| Validation, ablation and trained baselines | 1–10 Jan, Apr, Jul and Oct | 960 |
+| Validation | 1–10 Jan, Apr, Jul and Oct | 960 |
 | Test | 11–31 Jan, 11–30 Apr, 11–31 Jul and 11–31 Oct | 1,969 of 1,992 |
 
 Holding out one month per season puts all four seasons in the test set. Every method is trained on the
-same months and tested on the same hours. SSL-RainNet-G chose its checkpoint on 1–10 January and July
-(`VAL_MONTHS = (1, 7)` in `train_g.py`). The ablation runs and the trained baselines chose theirs on
-1–10 of all four held-out months.
+same months, chooses its checkpoint on the same validation days (`VAL_MONTHS = (1, 4, 7, 10)` in
+`train_g.py`) and is tested on the same hours.
+
+Two other settings name months but do not choose checkpoints. The far-field check (`eval_far_field.py`,
+run after training by notebooks 01 and 04) reports on 1–10 January and July, for the model and every
+ablation run alike. The Stage 1 backbone library (`ssl_rainnet_lib.py`) keeps the settings the
+published backbone was trained with.
 
 ## Training and evaluation
 

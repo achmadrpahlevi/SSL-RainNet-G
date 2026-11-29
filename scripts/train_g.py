@@ -141,7 +141,7 @@ class GColabConfig:
     YEAR:          int             = 2025
     K_FOLDS:       int             = 5
     TRAIN_MONTHS:  Tuple[int, ...] = (2, 3, 5, 6, 8, 9, 11, 12)
-    VAL_MONTHS:    Tuple[int, ...] = (1, 7)
+    VAL_MONTHS:    Tuple[int, ...] = (1, 4, 7, 10)
     TEST_MONTHS:   Tuple[int, ...] = (4, 10)
 
     # --- Training ---
