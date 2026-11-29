@@ -114,12 +114,15 @@ Run in this order:
 2. `python scripts/define_grid.py` and `python scripts/map_gauges.py`: build the Auckland grid and map
    each gauge to its cell.
 3. `python scripts/prep_splits.py`: writes the month split and the station folds.
-4. `notebooks/00a_crop_to_auckland.ipynb` (set the folders in its configuration cell first): crops
-   the New Zealand monthly Himawari and IMERG files to the Auckland grid. The New
-   Zealand IMERG files do not store latitude in the same order every month. The notebook therefore
-   checks each month against the gauges and flips the rows where needed.
-   `notebooks/00b_fix_imerg_orientation.ipynb` was used once, to repair the IMERG crops made before that
-   check was added. A fresh run of 00a does not need it.
+4. `notebooks/00a_crop_to_auckland.ipynb`, then `notebooks/00b_fix_imerg_orientation.ipynb` (check the
+   folders in their configuration cells first). 00a crops the New Zealand monthly Himawari files to the
+   Auckland grid. 00b crops the IMERG files. The New Zealand IMERG files do not store latitude in the
+   same order every month, so 00b compares both row orders with the gauges, by day, and flips the rows
+   where needed. It also sums each pair of half-hours.
+   00a crops IMERG too, but its hourly check stops on dry months (February and March 2025). 00b
+   rewrites every IMERG crop and keeps any earlier file as `*_pre_orientation_fix.npz`, which can be
+   deleted. Run on the downloaded files, 00a and 00b reproduce the paper's crops: the `X`, `mask` and
+   `time` arrays of every month are identical.
 5. `compute_norm_stats_authoritative(cfg)` in `train_g.py` writes `checkpoints/norm_stats.json`, and
    `python scripts/build_far_field_lut.py --fold k` writes `checkpoints/far_field_lut_fold{k}.json`.
    The last cell of notebook 00 runs both. These files are computed from the gauge records of the
