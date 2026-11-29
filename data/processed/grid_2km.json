@@ -1,0 +1,36 @@
+{
+  "_description": "Canonical Auckland 2 km grid for SSL-RainNet-G. A spatial crop of the NZ-wide 701x701 grid used by SSL-RainNet (DEM_NZ_2km.npz). Single source of truth for all Phase 2 alignment tasks.",
+  "_source_grid": "DEM_NZ_2km.npz  (lat -34 to -48, lon 165 to 179, 701x701, 0.02 deg cells)",
+  "buffer_km": 50,
+  "gauge_extent": {
+    "lat_min": -37.2616,
+    "lat_max": -36.2135,
+    "lon_min": 174.2363,
+    "lon_max": 175.2929
+  },
+  "nz_grid_slice": {
+    "row_start": 88,
+    "row_end":   187,
+    "col_start": 433,
+    "col_end":   544
+  },
+  "shape": {
+    "nrows": 100,
+    "ncols": 112
+  },
+  "extent": {
+    "lat_south": -37.74,
+    "lat_north": -35.76,
+    "lon_west":  173.66,
+    "lon_east":  175.88
+  },
+  "cell_size_deg": 0.02,
+  "cell_size_km_lat": 2.22,
+  "cell_size_km_lon": 1.78,
+  "crs": "EPSG:4326  (WGS84 lat/lon, same as all source datasets — no reprojection needed)",
+  "lat_axis": "descending (row 0 = north = -35.76, row 99 = south = -37.74)",
+  "coverage_km": {
+    "north_south": 222.0,
+    "east_west":   199.4
+  }
+}

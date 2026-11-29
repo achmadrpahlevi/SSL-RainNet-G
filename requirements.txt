@@ -1,0 +1,16 @@
+# Python 3.13. The paper's runs used the Google Colab runtime of October 2026; the two
+# versions below are the ones reported in the paper, the other packages are not pinned.
+torch==2.11.0
+pykrige==1.7.3
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+matplotlib
+tqdm
+openpyxl
+pyproj
+cartopy
+contextily
+pytest

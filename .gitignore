@@ -1,0 +1,14 @@
+# Data and run outputs are not part of the repository
+Dataset/
+Result/
+*.ckpt
+checkpoints/
+data/processed/gauges_long.parquet
+data/processed/gauges_flagged.parquet
+data/raw/
+
+# Caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/

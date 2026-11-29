@@ -1,0 +1,22 @@
+{
+  "year": 2025,
+  "train_months": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12
+  ],
+  "holdout_months": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "val_within_holdout": "days 1-10",
+  "test_within_holdout": "days 11-end",
+  "val_holdout_days_end": 10
+}

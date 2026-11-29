@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "SSL-RainNet-G"
+abstract: "Code for SSL-RainNet-G: A Gauge-Conditioned, Self-Supervised Deep Learning Framework for Multi-Source Hourly Rainfall Field Reconstruction."
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Pahlevi
+    given-names: Achmad R.
+    affiliation: Auckland University of Technology
