@@ -49,8 +49,9 @@ There are three ways to use this repository.
 
 ## Requirements
 
-Python 3.13, with the packages in `requirements.txt`. The paper's runs used PyTorch 2.11 and PyKrige 1.7.3
-in the Google Colab runtime of October 2026, on NVIDIA L4 and T4 GPUs.
+Python 3.13, with the packages in `requirements.txt`. The paper's SSL-RainNet-G runs used PyTorch 2.14.1
+and PyKrige 1.7.3 in the Google Colab runtime of November 2026, on NVIDIA L4 GPUs. The baseline and
+ablation runs used PyTorch 2.11 in the Colab runtime of October 2026, on NVIDIA L4 and T4 GPUs.
 
 ```
 git clone https://github.com/achmadrpahlevi/SSL-RainNet-G.git
@@ -236,21 +237,22 @@ that every method predicts.
 
 ## Code version
 
-The paper's runs used an earlier copy of this code, which carried more options. Those options were switched
-off or given zero weight in the runs, and they were removed afterwards. The settings the runs used became
-the defaults.
+The paper's five SSL-RainNet-G runs (Tables 1, 4 and 5, Figures 4–8) were trained with this code.
+Each run stored the sha256 of every script it ran, and all of them match this release. Notebooks 03 and
+05 of this release made those tables and figures.
 
-We checked this release against the code that ran:
+The ablation runs (Figure 9 and the ablation table) used an earlier copy of this code, which carried
+more options. Those options were switched off or given zero weight in the runs, and they were removed
+afterwards. The settings the runs used became the defaults. We checked this release against that copy:
 
-- **Settings:** for the five fold runs and for each ablation variant in the paper, every training setting
-  the two versions share has the same value.
+- **Settings:** for each ablation variant in the paper, every training setting the two versions share
+  has the same value.
 - **Loss:** on a fixed batch, the training loss is the same in both versions.
-- **Model:** the paper's fold-0 checkpoint loads with no missing or unexpected weights. On a fixed
-  input, it gives exactly the same output with either version.
-- **Figures and tables:** from the paper's prediction arrays, this release redraws Figures 4–7 and 9
-  pixel for pixel. It also reproduces Table 5 (a) and (b), and the Table 1 "This work" row.
+- **Model:** a checkpoint trained with the earlier copy loads with no missing or unexpected weights. On
+  a fixed input, it gives exactly the same output with either version.
 
-Retraining was not repeated with this release.
+Notebooks 02a–02c and 04 were run from this release in a short test (fold 0, two epochs) to check that
+they work. The baseline and ablation results in the paper come from the earlier runs.
 
 ## Licence
 
